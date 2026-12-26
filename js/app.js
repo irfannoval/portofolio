@@ -94,25 +94,15 @@
   };
 
   const TOOL_ICONS = {
-    figma: `<svg width="58" height="58" viewBox="0 0 38 57" fill="none">
-      <path d="M19 28.5A9.5 9.5 0 1 1 28.5 19 9.5 9.5 0 0 1 19 28.5Z" fill="#1ABCFE"/>
-      <path d="M9.5 47.5A9.5 9.5 0 0 1 19 38v9.5a9.5 9.5 0 0 1-9.5 0Z" fill="#0ACF83"/>
-      <path d="M19 0v19h9.5a9.5 9.5 0 0 0 0-19H19Z" fill="#FF7262"/>
-      <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5Z" fill="#F24E1E"/>
-      <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5Z" fill="#A259FF"/>
+    drawio: `<svg width="58" height="58" viewBox="0 0 64 64" fill="none">
+      <rect x="6" y="6" width="52" height="52" rx="10" fill="#F08705"/>
+      <path d="M32 20L21 40M32 20L43 40" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="24" y="13" width="16" height="12" rx="3" fill="#FFFFFF"/>
+      <rect x="13" y="38" width="16" height="12" rx="3" fill="#FFFFFF"/>
+      <rect x="35" y="38" width="16" height="12" rx="3" fill="#FFFFFF"/>
     </svg>`,
-    html: `<svg width="58" height="58" viewBox="0 0 24 24" fill="none">
-      <path d="M3 2l1.6 18L12 22l7.4-2L21 2H3z" fill="#E34F26"/>
-      <path d="M12 3.6v16.8l6-1.6L19.4 3.6H12z" fill="#EF652A"/>
-      <path d="M12 10.2H8.4L8.2 7.8H12V5.5H5.7l.6 7H12v-2.3zm0 5.9l-2.5-.7-.2-1.8H7l.3 3.6 4.7 1.3v-2.4z" fill="#EBEBEB"/>
-      <path d="M12 10.2v2.3h2.9l-.3 2.9-2.6.7v2.4l4.7-1.3.7-7H12zm0-4.7v2.3h6.1l.2-2.3H12z" fill="#FFFFFF"/>
-    </svg>`,
-    css: `<svg width="58" height="58" viewBox="0 0 24 24" fill="none">
-      <path d="M3 2l1.6 18L12 22l7.4-2L21 2H3z" fill="#1572B6"/>
-      <path d="M12 3.6v16.8l6-1.6L19.4 3.6H12z" fill="#33A9DC"/>
-      <path d="M12 10.2H7.6l.2 2.3H12v-2.3zm0-4.7H6.2l.2 2.3H12V5.5zm0 10.6l-2.5-.7-.2-1.8H7l.3 3.6 4.7 1.3v-2.4z" fill="#EBEBEB"/>
-      <path d="M12 10.2v2.3h2.9l-.3 2.9-2.6.7v2.4l4.7-1.3.7-7H12zm0-4.7v2.3h6.1l.2-2.3H12z" fill="#FFFFFF"/>
-    </svg>`,
+    laravel: `<img src="assets/icon-laravel.svg" alt="Laravel" width="58" height="58" loading="lazy" />`,
+    mysql: `<img src="assets/icon-mysql.png" alt="MySQL" width="64" height="64" style="object-fit:contain;" loading="lazy" />`,
     js: `<svg width="58" height="58" viewBox="0 0 24 24" fill="none">
       <rect x="2" y="2" width="20" height="20" rx="3" fill="#F7DF1E"/>
       <path d="M11.6 16.4c0 1.9-1.1 2.9-2.8 2.9-1.4 0-2.3-.7-2.7-1.6l1.4-.9c.3.5.6.9 1.2.9.6 0 1-.2 1-1.3v-5.7h1.9v5.7zm5.4 2.9c-1.8 0-3-.9-3.5-2l1.4-.8c.4.6.9 1.1 1.9 1.1.8 0 1.3-.4 1.3-.9 0-.6-.5-.9-1.4-1.3l-.5-.2c-1.4-.6-2.3-1.3-2.3-2.8 0-1.4 1.1-2.4 2.8-2.4 1.2 0 2.1.4 2.7 1.5l-1.4.9c-.3-.5-.6-.8-1.2-.8-.6 0-.9.3-.9.8 0 .5.3.8 1.2 1.1l.5.2c1.6.7 2.5 1.4 2.5 2.9 0 1.7-1.3 2.7-3.1 2.7z" fill="#111111"/>

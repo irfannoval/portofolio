@@ -511,11 +511,13 @@ ul {
 }
 
 .hero-lead {
-  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
+  font-size: clamp(0.9rem, 1.05vw, 0.98rem);
   color: var(--ink-secondary);
-  line-height: 1.75;
-  max-width: 580px;
-  margin-bottom: 36px;
+  line-height: 1.72;
+  max-width: 640px;
+  margin-bottom: 32px;
+  white-space: pre-line;
+  text-align: justify;
 }
 
 .hero-actions {
@@ -1238,6 +1240,38 @@ ul {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+}
+
+/* ==========================================================================
+   ABOUT ME SECTION
+   ========================================================================== */
+.about-card {
+  position: relative;
+  z-index: 2;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) clamp(24px, 4.5vw, 56px);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid rgba(116, 86, 255, 0.24);
+  box-shadow: 0 24px 60px -30px rgba(116, 86, 255, 0.35);
+}
+
+.about-prose {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-prose p {
+  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+  color: var(--ink-secondary);
+  line-height: 1.85;
+  text-align: justify;
+}
+
+.about-prose p:first-child {
+  color: var(--ink);
 }
 
 /* ==========================================================================
