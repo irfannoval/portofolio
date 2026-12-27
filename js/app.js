@@ -17,7 +17,6 @@
   let activeCategory = "all";
   let activeView = "index"; // "index" = Figma horizontal rows | "grid" = 2-col grid
   let activeServiceIdx = 1; // Center card active by default (matching Figma)
-  let activeTestimonialIdx = 0;
   let activeProjectId = null;
   let lastFocusedEl = null;
   let toastTimer = null;
@@ -69,27 +68,6 @@
       <rect x="52" y="18" width="24" height="14" rx="3" fill="#18162a" stroke="currentColor" stroke-width="2"/>
       <path d="M22 46H52M22 54H44" stroke="rgba(255,255,255,0.6)" stroke-width="3" stroke-linecap="round"/>
       <rect x="58" y="42" width="14" height="16" rx="3" fill="rgba(116,86,255,0.35)"/>
-    </svg>`,
-  };
-
-  const WHY_ICONS = {
-    workaholic: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="12" cy="12" r="9"/>
-      <path d="M12 7v5l3 2"/>
-      <path d="M18 3l2 2"/>
-    </svg>`,
-    communicative: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      <path d="M8 10h8M8 14h5"/>
-    </svg>`,
-    cooperative: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
-      <circle cx="9" cy="7" r="4"/>
-      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
-      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-    </svg>`,
-    perfectionist: `<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 2l2.6 5.26 5.8.84-4.2 4.1.99 5.8L12 15.27 6.81 18l.99-5.8-4.2-4.1 5.8-.84L12 2z"/>
     </svg>`,
   };
 
@@ -160,14 +138,6 @@
     viewBtns: document.querySelectorAll(".view-btn"),
     projectsContainer: document.getElementById("projectsContainer"),
     offeringEmailBtn: document.getElementById("offeringEmailBtn"),
-    whyHireGrid: document.getElementById("whyHireGrid"),
-    testimonialInitials: document.getElementById("testimonialInitials"),
-    testimonialQuote: document.getElementById("testimonialQuote"),
-    testimonialAuthor: document.getElementById("testimonialAuthor"),
-    testimonialRole: document.getElementById("testimonialRole"),
-    testimonialDots: document.getElementById("testimonialDots"),
-    testimonialPrev: document.getElementById("testimonialPrev"),
-    testimonialNext: document.getElementById("testimonialNext"),
     toolsGrid: document.getElementById("toolsGrid"),
     experienceList: document.getElementById("experienceList"),
     contactPhone: document.getElementById("contactPhone"),
@@ -235,8 +205,8 @@
     el.brandFirst.textContent = parts[0] || p.name;
     el.brandLast.textContent = parts.length > 1 ? ` ${parts.slice(1).join(" ")}` : "";
     el.heroName.textContent = p.name;
-    el.footerName.textContent = p.name;
-    el.footerYear.textContent = String(new Date().getFullYear());
+    if (el.footerName) el.footerName.textContent = p.name;
+    if (el.footerYear) el.footerYear.textContent = String(new Date().getFullYear());
 
     el.mobileLocation.textContent = pick(p.location);
     el.heroImage.src = p.heroImage;
@@ -495,56 +465,6 @@
     });
   }
 
-  function renderWhyHire() {
-    const items = DATA.whyHireMe || [];
-    el.whyHireGrid.innerHTML = items
-      .map(
-        (item) => `
-      <div class="why-card">
-        <div class="why-icon-circle">
-          ${WHY_ICONS[item.icon] || WHY_ICONS.perfectionist}
-        </div>
-        <h3 class="why-title">${escapeHtml(pick(item.title))}</h3>
-        <p class="why-desc">${escapeHtml(pick(item.description))}</p>
-      </div>
-    `
-      )
-      .join("");
-  }
-
-  function renderTestimonials() {
-    const list = DATA.testimonials || [];
-    if (!list.length) return;
-    const item = list[activeTestimonialIdx % list.length];
-
-    el.testimonialInitials.textContent = item.initials || "IN";
-    el.testimonialQuote.textContent = pick(item.quote);
-    el.testimonialAuthor.textContent = item.name;
-    el.testimonialRole.textContent = pick(item.role);
-
-    el.testimonialDots.innerHTML = list
-      .map(
-        (tItem, idx) => `
-      <button
-        type="button"
-        class="carousel-dot${idx === activeTestimonialIdx ? " active" : ""}"
-        data-testimonial-dot="${idx}"
-        role="tab"
-        aria-selected="${idx === activeTestimonialIdx}"
-        aria-label="${escapeHtml(tItem.name)}"
-      ></button>
-    `
-      )
-      .join("");
-
-    el.testimonialDots.querySelectorAll("[data-testimonial-dot]").forEach((dot) => {
-      dot.addEventListener("click", () => {
-        activeTestimonialIdx = Number(dot.dataset.testimonialDot);
-        renderTestimonials();
-      });
-    });
-  }
-
   function renderTools() {
     const list = DATA.tools || [];
     el.toolsGrid.innerHTML = list
@@ -588,8 +508,6 @@
     renderStats();
     renderFilterTabs();
     renderProjects();
-    renderWhyHire();
-    renderTestimonials();
     renderTools();
     renderExperience();
     if (activeProjectId) populateModal(activeProjectId);
@@ -610,20 +528,6 @@
     if (!len) return;
     activeServiceIdx = (activeServiceIdx + 1) % len;
     renderServices();
-  });
-
-  el.testimonialPrev.addEventListener("click", () => {
-    const len = (DATA.testimonials || []).length;
-    if (!len) return;
-    activeTestimonialIdx = (activeTestimonialIdx - 1 + len) % len;
-    renderTestimonials();
-  });
-
-  el.testimonialNext.addEventListener("click", () => {
-    const len = (DATA.testimonials || []).length;
-    if (!len) return;
-    activeTestimonialIdx = (activeTestimonialIdx + 1) % len;
-    renderTestimonials();
   });
 
   /* ------------------------------------------------------------------------
